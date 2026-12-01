@@ -151,6 +151,7 @@ activemq-data/
 
 # Environments
 .env
+!/kafka-lab-1/.env
 .envrc
 .venv
 env/
@@ -221,3 +222,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Kafka broker data
+/kafka-lab-1/data/kafka/

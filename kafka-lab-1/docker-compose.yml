@@ -1,0 +1,28 @@
+services:
+  kafka-main-service:
+    image: apache/kafka:4.4.0
+    environment:
+      - KAFKA_PROCESS_ROLES
+      - KAFKA_NODE_ID
+      - KAFKA_CONTROLLER_QUORUM_VOTERS
+      - KAFKA_CONTROLLER_LISTENER_NAMES
+      - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP
+      - KAFKA_INTER_BROKER_LISTENER_NAME
+      - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR
+      - KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR
+      - KAFKA_TRANSACTION_STATE_LOG_MIN_ISR
+      - KAFKA_SHARE_COORDINATOR_STATE_TOPIC_REPLICATION_FACTOR
+      - KAFKA_SHARE_COORDINATOR_STATE_TOPIC_MIN_ISR
+      - KAFKA_LOG_DIRS
+      - KAFKA_LISTENERS
+      - KAFKA_ADVERTISED_LISTENERS
+    volumes:
+      - "./data/kafka:${KAFKA_LOG_DIRS:?Set this variable in the lab .env file}"
+
+  reporting-service:
+    build: ./reporting
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS
+      - KAFKA_TOPIC
+      - KAFKA_CONSUMER_GROUP
+      - KAFKA_AUTO_OFFSET_RESET

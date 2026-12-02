@@ -1,0 +1,12 @@
+services:
+  reporting-service:
+    # Keep a development shell available while report.py is being written.
+    init: true
+    command: ["sleep", "infinity"]
+    environment:
+      - STREAMLIT_SERVER_ADDRESS
+      - STREAMLIT_SERVER_PORT
+    ports:
+      - "127.0.0.1:${STREAMLIT_SERVER_PORT}:${STREAMLIT_SERVER_PORT}"
+    volumes:
+      - ./reporting:/usr/local/app

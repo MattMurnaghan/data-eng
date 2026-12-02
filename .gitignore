@@ -225,3 +225,9 @@ __marimo__/
 
 # Kafka broker data
 /data/kafka/
+
+# SQLite database files
+/data/sqlite/
+
+# Local PostgreSQL credentials
+/.secrets/

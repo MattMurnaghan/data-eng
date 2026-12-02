@@ -10,3 +10,7 @@ services:
       - "127.0.0.1:${STREAMLIT_SERVER_PORT}:${STREAMLIT_SERVER_PORT}"
     volumes:
       - ./reporting:/usr/local/app
+
+  postgres:
+    ports:
+      - "127.0.0.1:${PGPORT:?Set PGPORT in the root .env file}:${PGPORT:?Set PGPORT in the root .env file}"

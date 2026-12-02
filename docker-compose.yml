@@ -28,3 +28,38 @@ services:
       - KAFKA_TOPIC
       - KAFKA_CONSUMER_GROUP
       - KAFKA_AUTO_OFFSET_RESET
+      - PGHOST
+      - PGPORT
+      - PGDATABASE
+      - PGUSER
+      - DB_PASSWORD_FILE
+    secrets:
+      - postgres_service_password
+
+  postgres:
+    build: ./data/db
+    environment:
+      - POSTGRES_DB
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD_FILE
+      - POSTGRES_SERVICE_USER
+      - DB_PASSWORD_FILE
+    secrets:
+      - postgres_admin_password
+      - postgres_service_password
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres_data:
+
+secrets:
+  postgres_admin_password:
+    file: ./.secrets/postgres-admin-password
+  postgres_service_password:
+    file: ./.secrets/postgres-service-password

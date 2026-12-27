@@ -5,11 +5,15 @@ The purpose of this project is to create a streamlit application that allows use
 The end goal will be to create:
 
 1. A dashboard overview which shows overall service health
-2. A kafka view which shows number of brokers, topics, partitions, messages and additional relevant stats
-3. Database view which shows number of databases, users, databasse health, indexes and their fragmentatiion, tables and anything else relevant
-4. A Player dashboard that shows simulated player activity in real team streamed from Kafka
-5. A python service for simulating real world players so that streaming services and dashboard can be observed working together.
-6. A playbook of incidents that can be run on the service that emulate real world production risks to test my skills with SQL, Kafka and Python.
+2. Health dashboard linking to industry standard tools for investigation:
+- Kafbat-UI for Kafka 
+- pgAdmin 4 for Postgres
+- Promethus and Grafana for visual metrics regarding system health
+3. A kafka view which shows number of brokers, topics, partitions, messages and additional relevant stats
+4. Database view which shows number of databases, users, databasse health, indexes and their fragmentatiion, tables and anything else relevant
+5. A Player dashboard that shows simulated player activity in real team streamed from Kafka
+6. A python service for simulating real world players so that streaming services and dashboard can be observed working together.
+7. A playbook of incidents that can be run on the service that emulate real world production risks to test my skills with SQL, Kafka and Python.
 
 ## Table of contents
 
